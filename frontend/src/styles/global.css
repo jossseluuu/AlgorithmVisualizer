@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Fondos */
+  --color-paper:    #FAFAF8;
+  --color-surface:  #FFFFFF;
+  --color-mist:     #EFEFEB;
+  --color-border:   #DDDDD8;
+
+  /* Texto */
+  --color-ink:      #1C1C1A;
+  --color-graphite: #888884;
+  --color-ghost:    #BBBBBB;
+
+  /* Estados sorting */
+  --color-bar-default:   #E8F4FF;
+  --color-bar-border:    #5BA4E8;
+  --color-comparing:     #FFF3CD;
+  --color-comparing-b:   #D4A820;
+  --color-swapping:      #FFE4E4;
+  --color-swapping-b:    #D45050;
+  --color-sorted:        #E4F5EC;
+  --color-sorted-b:      #3DAB6A;
+  --color-pivot:         #F0E8FF;
+  --color-pivot-b:       #9060D0;
+
+  /* Estados pathfinding */
+  --color-cell-empty:    #FFFFFF;
+  --color-cell-wall:     #2C2C2A;
+  --color-cell-start:    #E4F5EC;
+  --color-cell-start-b:  #3DAB6A;
+  --color-cell-end:      #FFE4E4;
+  --color-cell-end-b:    #D45050;
+  --color-visited:       #F0E8FF;
+  --color-visited-b:     #C4A0F0;
+  --color-frontier:      #FFF0E4;
+  --color-frontier-b:    #F5B880;
+  --color-path:          #FFF3CD;
+  --color-path-b:        #D4A820;
+
+  /* Nodos estructuras */
+  --color-node-default:   #E8F4FF;
+  --color-node-border:    #5BA4E8;
+  --color-node-active:    #FFF3CD;
+  --color-node-active-b:  #D4A820;
+  --color-node-found:     #E4F5EC;
+  --color-node-found-b:   #3DAB6A;
+  --color-node-deleted:   #FFE4E4;
+  --color-node-deleted-b: #D45050;
+  --color-edge:           #DDDDD8;
+  --color-edge-active:    #1C1C1A;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font-family: inherit;
+}
+
+input, select {
+  font-family: inherit;
+}
