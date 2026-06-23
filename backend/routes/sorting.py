@@ -10,14 +10,16 @@ from algorithms.sorting.shell_sort import shell_sort
 sorting_bp = Blueprint("sorting", __name__)
 
 ALGORITHMS = {
-    "bubble_sort":    (bubble_sort,    "O(n²)",       "O(1)",    True,  "Bubble Sort"),
-    "selection_sort": (selection_sort, "O(n²)",       "O(1)",    False, "Selection Sort"),
-    "insertion_sort": (insertion_sort, "O(n²)",       "O(1)",    True,  "Insertion Sort"),
-    "merge_sort":     (merge_sort,     "O(n log n)",  "O(n)",    True,  "Merge Sort"),
+    "bubble_sort":    (bubble_sort,    "O(n²)",       "O(1)",     True,  "Bubble Sort"),
+    "selection_sort": (selection_sort, "O(n²)",       "O(1)",     False, "Selection Sort"),
+    "insertion_sort": (insertion_sort, "O(n²)",       "O(1)",     True,  "Insertion Sort"),
+    "merge_sort":     (merge_sort,     "O(n log n)",  "O(n)",     True,  "Merge Sort"),
     "quick_sort":     (quick_sort,     "O(n log n)",  "O(log n)", False, "Quick Sort"),
-    "heap_sort":      (heap_sort,      "O(n log n)",  "O(1)",    False, "Heap Sort"),
-    "shell_sort":     (shell_sort,     "O(n log² n)", "O(1)",    False, "Shell Sort"),
+    "heap_sort":      (heap_sort,      "O(n log n)",  "O(1)",     False, "Heap Sort"),
+    "shell_sort":     (shell_sort,     "O(n log² n)", "O(1)",     False, "Shell Sort"),
 }
+
+MAX_ARRAY_SIZE = 200
 
 
 @sorting_bp.route("/api/sorting/run", methods=["POST"])
@@ -28,11 +30,15 @@ def run_sorting():
 
     if algorithm not in ALGORITHMS:
         return jsonify({"ok": False, "error": f"Unknown algorithm: {algorithm}"}), 400
-    if not array or not isinstance(array, list):
-        return jsonify({"ok": False, "error": "Invalid or missing array"}), 400
+    if not isinstance(array, list) or not array:
+        return jsonify({"ok": False, "error": "Field 'array' must be a non-empty list"}), 400
+    if len(array) > MAX_ARRAY_SIZE:
+        return jsonify({"ok": False, "error": f"Array too large (max {MAX_ARRAY_SIZE})"}), 400
+    if not all(isinstance(x, (int, float)) for x in array):
+        return jsonify({"ok": False, "error": "All array elements must be numbers"}), 400
 
     fn, time_c, space_c, stable, name = ALGORITHMS[algorithm]
-    snapshots = fn(array)
+    snapshots = fn([int(x) for x in array])
     last = snapshots[-1] if snapshots else {}
 
     return jsonify({

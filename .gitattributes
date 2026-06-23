@@ -1,0 +1,31 @@
+# Normalize line endings for all text files to LF on commit.
+# This eliminates the LF↔CRLF warnings on Windows and keeps
+# the repository consistent across macOS, Linux, and Windows.
+
+* text=auto eol=lf
+
+# Force LF for source files explicitly
+*.py    text eol=lf
+*.js    text eol=lf
+*.jsx   text eol=lf
+*.ts    text eol=lf
+*.tsx   text eol=lf
+*.css   text eol=lf
+*.html  text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.toml  text eol=lf
+*.sh    text eol=lf
+
+# Binary files — never touch line endings
+*.png  binary
+*.jpg  binary
+*.ico  binary
+*.gif  binary
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.eot  binary

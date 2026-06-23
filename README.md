@@ -1,319 +1,271 @@
-# AlgoVisualizer
+####################################################################################
+##                              AlgorithmVisualizer.                              ##
+####################################################################################
+/* An interactive, step-by-step algorithm visualization tool built as a fullstack */
+/* portfolio project.                                                             */
+/*                                                                                */
+/* Covers sorting, searching, pathfinding and classic data structures through an  */
+/* educational canvas interface.                                                  */
+####################################################################################
 
-An interactive, real-time algorithm visualization tool built as a fullstack portfolio project.
-Visualizes sorting algorithms, pathfinding algorithms, and classic data structures
-through an educational, step-by-step canvas interface.
-
-> **Design philosophy:** Paper & Ink — a warm paper notebook aesthetic.
-> Color only appears where it matters: on the canvas, during execution.
-
----
-
-## Features
-
-### Sorting — Canvas bar visualization
-| Algorithm | Time | Space | Stable |
-|-----------|------|-------|--------|
-| Bubble Sort | O(n²) | O(1) | Yes |
-| Selection Sort | O(n²) | O(1) | No |
-| Insertion Sort | O(n²) | O(1) | Yes |
-| Merge Sort | O(n log n) | O(n) | Yes |
-| Quick Sort | O(n log n) avg | O(log n) | No |
-| Heap Sort | O(n log n) | O(1) | No |
-| Shell Sort | O(n log² n) | O(1) | No |
-
-### Pathfinding — Interactive 2D grid
-| Algorithm | Optimal | Weighted |
-|-----------|---------|----------|
-| BFS | Yes (unweighted) | No |
-| DFS | No | No |
-| Dijkstra | Yes | Yes |
-| A* (Manhattan) | Yes | Yes |
-
-### Data Structures — SVG node/edge renderer
-| Structure | Operations |
-|-----------|-----------|
-| Binary Search Tree | Insert · Search · Delete · In-order traversal |
-| Min / Max Heap | Insert · Extract · Heapify |
-| Trie | Insert · Search · Delete · Autocomplete |
-| Stack | Push · Pop · Peek |
-| Queue | Enqueue · Dequeue · Peek |
+>> **Design Philosophy:**
+>> Paper & Ink, a warm notebook aesthetic where color only appears where it matters:
+>> on the canvas, during execution.
 
 ---
+# Algorithms & Structures.
 
-## Architecture
+ ## Sorting.
+  
+  |     Algorithm     |      Time      |    Space    | Stable |
+  -------------------------------------------------------------
+  |    Bubble Sort    |     O(n^2)     |     O(1)    |   Yes  |
+  |   Selection Sort  |     O(n^2)     |     O(1)    |   No   |
+  |   Insertion Sort  |     O(n^2)     |     O(1)    |   Yes  |
+  |     Merge Sort    |   O(n log n)   |     O(n)    |   Yes  |
+  |     Quick Sort    |   O(n log n)   |   O(log n)  |   No   |
+  |     Heap Sort     |   O(n log n)   |     O(1)    |   No   |
+  |     Shell Sort    |  O(n log^2 n)  |     O(1)    |   No   |
+  -------------------------------------------------------------
+
+ ## Searching.
+
+  |     Algorithm     |      Time      |    Space    | Sorted Input Required |
+  ----------------------------------------------------------------------------
+  |   Linear Search   |      O(n)      |     O(1)    |          No           |
+  |   Binary Search   |    O(log n)    |     O(1)    |   Yes (auto-sorted)   |
+  ----------------------------------------------------------------------------
+
+ ## Pathfinding.
+
+  |            Algorithm            |        Optimal       |    Weighted    |
+  ---------------------------------------------------------------------------
+  |    Breadth-First Search(BFS)    |   Yes (unweighted)   |       No       |
+  |     Depth-First Search(BFS)     |          No          |       No       |
+  |            Dijkstra             |         Yes          |      Yes       |
+  |         A* (Manhattan)          |         Yes          |      Yes       |
+  ---------------------------------------------------------------------------
+
+ ## Data Structures.
+
+  |        Structure       |                Operations               |
+  --------------------------------------------------------------------
+  |   Binary Search Tree   |   Insert · Search · Delete · In-order   |
+  |     Min / Max Heap     |        Insert · Extract · Heapify       |
+  |          Trie          | Insert · Search · Delete · Autocomplete |
+  |         Stack          |            Push · Pop · Peek            |
+  |         Queue          |         Enqueue · Dequeue · Peek        |
+  --------------------------------------------------------------------
+
+For algorithm details see [AlgorithmDocumentation.md](docs/AlgorithmDocumentation.md).
+
+---
+# Architecture.
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│  React 18 + Vite  (port 3000)                               │
-│                                                             │
-│  POST /api/sorting/run ──────────────────────────────────┐  │
-│  POST /api/pathfinding/run                               │  │
-│  POST /api/structures/run                                │  │
-└──────────────────────────────────────────────────────────┼──┘
-                                                           │
-                              Proxy (vite.config.js)       │
-                                                           ▼
-                          ┌────────────────────────────────────┐
-                          │  Python 3.11 + Flask  (port 5000)  │
-                          │                                    │
-                          │  Stateless — each request runs     │
-                          │  the full algorithm and returns    │
-                          │  all snapshots in one response     │
-                          └────────────────────────────────────┘
+┌─────────────────────────────────────────────────────┐
+│  React 18 + Vite  (port 3000)                       │
+│  POST /api/sorting/run                              │
+│  POST /api/searching/run                            │
+│  POST /api/pathfinding/run       ──────────────┐    │
+│  POST /api/structures/run                      │    │
+└────────────────────────────────────────────────┼────┘
+                                                 │ Vite proxy
+                                                 ▼
+                        ┌─────────────────────────────────────┐
+                        │  Python 3.11 + Flask  (port 5000)   │
+                        │  Stateless — runs full algorithm    │
+                        │  and returns all snapshots at once  │
+                        └─────────────────────────────────────┘
 ```
 
-**Key design decision:** The backend executes the algorithm once and returns the complete list of snapshots. The frontend stores them locally and replays with `setInterval` — this decouples animation speed from network latency and allows frame-perfect step-by-step control without any websocket or streaming complexity.
+**Key design decision:** The backend executes the algorithm once and returns the complete snapshot list. 
+The frontend stores and replays them with `setInterval`, decoupling animation speed from network latency 
+and enabling frame-perfect step control without websockets.
 
 ---
+# Tech Stack.
 
-## Tech Stack
-
-| Layer | Tech |
-|-------|------|
-| Frontend | React 18, Vite 5, Canvas API, SVG, Axios |
-| Styling | Pure CSS custom properties — no Tailwind, no CSS-in-JS |
-| Typography | JetBrains Mono (Google Fonts) |
-| Backend | Python 3.11, Flask 3, Flask-CORS |
-| Deployment | Vercel (frontend) · Railway (backend) |
+ |      Layer      |                            Tech                            |
+ --------------------------------------------------------------------------------
+ |     Frontend    |          React 18, Vite 5, Canvas API, SVG, Axios          |
+ |     Styling     |    Pure CSS custom properties, no Tailwind, no CSS-in-JS   |
+ |    Typography   |                JetBrains Mono (Google Fonts)               |
+ |     Backend     |              Python 3.11, Flask 3, Flask-COR S             |
+ --------------------------------------------------------------------------------
 
 ---
-
-## Project Structure
+# Project Structure.
 
 ```
-AlgoVisualizer/
+AlgorithmVisualizer/
+├── requirements.txt
+├── README.md
+├── package.json
+├── LICENSE.md
+├── CONTRIBUTING.md
+├── .gitignore
+├── .gitattributes
+├── .env.example
+├── .env
+├── AlgorithmDocumentation.md
+├── docs/
+│   └── AlgorithmDocumentation.md
+│   └── API.md
 ├── backend/
-│   ├── app.py                          # Flask app entry point
-│   ├── config.py                       # Environment config
-│   ├── requirements.txt
-│   ├── .env.example
+│   ├── app.py
+│   ├── config.py
 │   ├── algorithms/
+│   │   ├── __init__.py
 │   │   ├── sorting/
-│   │   │   ├── bubble_sort.py
-│   │   │   ├── selection_sort.py
-│   │   │   ├── insertion_sort.py
-│   │   │   ├── merge_sort.py
-│   │   │   ├── quick_sort.py
-│   │   │   ├── heap_sort.py
-│   │   │   └── shell_sort.py
+│   │   ├── searching/
 │   │   ├── pathfinding/
-│   │   │   ├── bfs.py
-│   │   │   ├── dfs.py
-│   │   │   ├── dijkstra.py
-│   │   │   └── a_star.py
-│   │   └── data_structures/
-│   │       ├── bst.py
-│   │       ├── heap.py
-│   │       ├── trie.py
-│   │       └── stack_queue.py
+│   │   └── dataStructures/
 │   └── routes/
-│       ├── sorting.py                  # POST /api/sorting/run
-│       ├── pathfinding.py              # POST /api/pathfinding/run
-│       ├── structures.py               # POST /api/structures/run
-│       └── meta.py                     # GET  /api/algorithms
+│       ├── __init__.py
+│       ├── sorting.py
+│       ├── searching.py
+│       ├── pathfinding.py
+│       ├── structures.py
+│       └── meta.py
 └── frontend/
     ├── index.html
     ├── vite.config.js
     ├── package.json
+    ├── package-lock.json
     └── src/
-        ├── main.jsx
         ├── App.jsx
-        ├── styles/
-        │   ├── global.css              # CSS variables + reset
-        │   ├── layout.css              # Header, canvas area, control panel
-        │   └── components.css          # Buttons, sliders, edu panel, legend
+        ├── main.jsx
         ├── api/
-        │   └── client.js               # Axios instance
+        │   └── client.js
         ├── hooks/
         │   ├── useSortingVisualizer.js
+        │   ├── useSearchingVisualizer.js
         │   ├── usePathfindingVisualizer.js
         │   └── useStructureVisualizer.js
+        ├── pages/
+        │   ├── SortingPage.jsx
+        │   ├── SearchingPage.jsx
+        │   ├── PathfindingPage.jsx
+        │   └── StructuresPage.jsx
         ├── components/
-        │   ├── layout/   Header · ControlPanel
-        │   ├── ui/       AlgoSelector · SpeedSlider · ControlButtons · EduPanel · ColorLegend
-        │   ├── sorting/  SortingCanvas
-        │   ├── pathfinding/ PathfindingCanvas
-        │   └── structures/  BSTRenderer · HeapRenderer · TrieRenderer · StructureCanvas
-        └── pages/
-            ├── SortingPage.jsx
-            ├── PathfindingPage.jsx
-            └── StructuresPage.jsx
+        │   ├── layout/ 
+        │   │   ├── ControlPanel.jsx
+        │   │   └── Header.jsx
+        │   ├── ui/
+        │   │   ├── AlgoSelector.jsx
+        │   │   ├── ColorLegend.jsx
+        │   │   ├── ControlButtons.jsx
+        │   │   ├── EduPanel.jsx
+        │   │   └── SpeedSlider.jsx
+        │   ├── sorting/
+        │   │   └── SortingCanvas.jsx
+        │   ├── searching/
+        │   │   └── SearchingCanvas.jsx
+        │   ├── pathfinding/
+        │   │   └── PathfindingCanvas.jsx
+        │   └── structures/
+        │       ├── BSTRenderer.jsx
+        │       ├── StackQueueRenderer.jsx
+        │       ├── StructureCanvas.jsx
+        │       ├── TrieRenderer.jsx
+        │       └── HeapRenderer.jsx
+        └── styles/
+            ├── global.css
+            ├── layout.css
+            └── components.css
 ```
 
 ---
+# Getting Started.
 
-## Getting Started
+ ## Prerequisites.
+  1. Python 3.11+
+  2. Node.js 18+
+  3. npm 9+
 
-### Prerequisites
-
-- Python 3.11+
-- Node.js 18+
-- npm 9+
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/your-username/AlgoVisualizer.git
-cd AlgoVisualizer
-```
-
-### 2. Backend setup
-
-```bash
-cd backend
-
-# Create and activate a virtual environment (recommended)
-python -m venv venv
-
-# Windows
-venv\Scripts\activate
-# macOS / Linux
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Copy environment variables
-cp .env.example .env
-
-# Start the server
-python app.py
-```
-
-The API will be available at `http://localhost:5000`.
-
-### 3. Frontend setup
-
-```bash
-cd frontend
-
-# Install dependencies
-npm install
-
-# Copy environment variables
-cp .env.example .env
-
-# Start the dev server
-npm run dev
-```
-
-Open `http://localhost:3000` in your browser.
-
-> The Vite dev server proxies all `/api/*` requests to `http://localhost:5000`,
-> so no CORS configuration is needed during development.
+ ## Quick Start.
+  ``` bash
+   git clone https://github.com/your-username/AlgorithmVisualizer.git
+   cd AlgorithmVisualizer
+   
+   # Install all dependencies (Python + Node)
+   npm run setup
+   
+   # Copy and edit environment variables
+   cp .env.example .env
+   
+   # Start backend + frontend together
+   npm run dev
+  ```
+  Open 'http://localhost:3000'. The Vite dev server proxies all '/api/*' request to Flask on port 5000.
+ 
+ ## Manual Setup.
+  ``` bash
+   ## Backend.
+    python -n venv venv
+     - venv\Scripts\activate
+     - source venv/bin/activate
+    pip install -r requirements.txt
+    cp .env.example .env
+    cd backend && python app.py
+    
+    ## Frontend.
+    cd frontend
+    npm install
+    npm run dev
+    ```
 
 ---
+# API Reference.
 
-## API Reference
+See [docs/API.md](docs/API.md) for the full rest API reference.
 
-See [docs/API.md](docs/API.md) for the full API reference.
+  |  Method  |        Endpoint       |              Description              |
+  ----------------------------------------------------------------------------
+  |   GET    | 'api/health'          |             Health check.             |
+  |   GET    | 'api/algorithms'      | Full algorithm catalog with metadata. |
+  |   POST   | 'api/sorting/run'     |       Run a sorting algorithm.        |
+  |   POST   | 'api/searching/run'   |      Run a searching algorithm.       |
+  |   POST   | 'api/pathfinding/run' |     Run a pathfinding algorithm.      |
+  |   POST   | 'api/structures/run'  |     Operate on a data structure.      |
+  ----------------------------------------------------------------------------   
 
-### Quick overview
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/health` | Health check |
-| GET | `/api/algorithms` | List all algorithms with metadata |
-| POST | `/api/sorting/run` | Run a sorting algorithm |
-| POST | `/api/pathfinding/run` | Run a pathfinding algorithm |
-| POST | `/api/structures/run` | Operate on a data structure |
-
----
-
-## Snapshot format
-
-Every algorithm returns a list of **snapshots** — one per significant operation. The frontend replays them at the user-controlled speed.
-
-### Sorting snapshot
-
-```json
-{
-  "array":       [42, 17, 85, 33],
-  "comparing":   [1, 2],
-  "swapping":    [],
-  "sorted":      [3],
-  "pivot":       [],
-  "step":        "Comparing 17 and 85",
-  "comparisons": 14,
-  "swaps":       3
-}
-```
-
-### Pathfinding snapshot
-
-```json
-{
-  "visited":  ["0,0", "0,1", "1,0"],
-  "frontier": ["0,2", "2,0"],
-  "path":     [],
-  "current":  "1,0",
-  "found":    false,
-  "step":     "Visiting (1,0) — queue: 3 nodes"
-}
-```
-
-### Data structure snapshot (BST)
-
-```json
-{
-  "nodes": [
-    { "id": 1, "value": 50, "x": 400, "y": 60,  "state": "default" },
-    { "id": 2, "value": 30, "x": 200, "y": 160, "state": "active"  }
-  ],
-  "edges": [
-    { "from": 1, "to": 2 }
-  ],
-  "step":           "Comparing 35 < 50, going left",
-  "highlight_path": [1, 2]
-}
-```
 
 ---
+# Color System.
 
-## Color system
+The **Papper & Ink** palette, pastel semantic colors on a warm paper background.
 
-The entire UI uses the **Paper & Ink** palette — warm paper background, ink text, pastel semantic colors.
-
-| State | Fill | Border | Used in |
-|-------|------|--------|---------|
-| Default | `#E8F4FF` | `#5BA4E8` | Bars, nodes at rest |
-| Comparing | `#FFF3CD` | `#D4A820` | Amber — active comparison |
-| Swapping | `#FFE4E4` | `#D45050` | Red — elements being moved |
-| Sorted | `#E4F5EC` | `#3DAB6A` | Green — final position |
-| Pivot | `#F0E8FF` | `#9060D0` | Purple — Quick Sort pivot |
-| Visited | `#F0E8FF` | `#C4A0F0` | Pathfinding visited cells |
-| Frontier | `#FFF0E4` | `#F5B880` | BFS/Dijkstra open set |
-| Path | `#FFF3CD` | `#D4A820` | Final shortest path |
-
----
-
-## Deployment
-
-### Backend → Railway
-
-1. Create a new project on [Railway](https://railway.app)
-2. Connect your GitHub repository
-3. Set the root directory to `backend/`
-4. Railway auto-detects Python — it will run `python app.py`
-5. Set environment variable: `FLASK_ENV=production`
-6. Copy the Railway public URL
-
-### Frontend → Vercel
-
-1. Import your repository on [Vercel](https://vercel.com)
-2. Set the root directory to `frontend/`
-3. Set environment variable: `VITE_API_URL=https://your-railway-url.railway.app`
-4. Deploy — Vercel auto-detects Vite
+  |         State         |     Fill    |    Border   |
+  -----------------------------------------
+  |        Default        | '#E8F4FF' | '#5BA4E8' |
+  |  Comparing / Current  | '#FFF3CD' | '#D4A820' |
+  |    Swapping / Mid     | '#FFE4E4' | '#D45050' |
+  |     Sorted / Found    | '#E4F5EC' | '#3DAB6A' |
+  |      Pivot / Range    | '#F0E8FF' | '#9060D0' |
+  |        Visited        | '#F0E8FF' | '#C4A0F0' |
+  |        Frontier       | '#FFF0E4' | '#F5B880' |
+  |         Path          | '#FFF3CD' | '#D4A820' |
 
 ---
+# Deployment
 
-## Contributing
+  ## Backend >>> Railway.
+    Step 1. Connect repo on [Railway](https://railway.app), root directory 'backend/'.
+    Step 2. Set 'FLASK_ENV=production'.
+    Step 3. Railway auto-detects Python and runs 'python app.py'.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on adding new algorithms or structures.
+  ## Frontend >>> Vercel.
+    Step 1. Import repo on [Vercel](https://vercel.com), root directory 'frontend/'.
+    Step 2. Set 'VITE_API_URL=https://your-railway-url.railway.app'.
+    Step 3. Vercel auto-detects Vite.    
 
 ---
+# Contributing
+
+To contribute see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE) — José Luis López, 2025
+[MIT](LICENSE) — José Luis López, 2026.

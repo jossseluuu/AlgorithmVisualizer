@@ -63,14 +63,13 @@ export function useStructureVisualizer() {
       } else if (structure === 'heap') {
         const val = parseInt(inputValue) || 0;
         if (operation === 'insert') {
-          setHeapValues(prev => {
-            const next = [...prev, val];
-            // maintain heap property (simplified — server handles real heapify)
-            return next;
-          });
+          setHeapValues(prev => [...prev, val]);
         } else if (operation === 'extract' && heapValues.length > 0) {
-          // Server extracts root; we rebuild from remaining
-          setHeapValues(prev => prev.slice(1));
+          // Mirror what the server does: remove root (index 0), keep the rest
+          // The server rebuilds the heap internally; we track the logical array
+          setHeapValues(prev => prev.slice(0, -1));
+        } else if (operation === 'heapify') {
+          // heapify reorders the existing values; values stay the same
         }
       } else if (structure === 'trie' && operation === 'insert') {
         if (!trieWords.includes(inputValue)) {

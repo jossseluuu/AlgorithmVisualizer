@@ -45,14 +45,17 @@ def bfs(grid: List[List[int]], start: Tuple[int, int], end: Tuple[int, int]) -> 
                 visited.add((nr, nc))
                 parent[(nr, nc)] = (r, c)
                 frontier.append((nr, nc))
-                frontier_list_temp = [f"{x},{y}" for x, y in frontier]
+                frontier_list = [f"{x},{y}" for x, y in frontier]
 
                 _snapshot(
                     current=(r, c),
-                    step=f"Visiting ({r},{c}) — queue: {len(frontier)} nodes"
+                    step=f"Enqueuing ({nr},{nc}) — queue size: {len(frontier)}"
                 )
 
-        frontier_list = [f"{nr},{nc}" for nr, nc in frontier]
+        _snapshot(
+            current=(r, c),
+            step=f"Done with ({r},{c}) — visited: {len(visited_list)}, queue: {len(frontier)}"
+        )
 
     path = []
     if found:

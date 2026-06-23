@@ -1,4 +1,4 @@
-# ─── Python ───────────────────────────────────────────────────────────────────
+## Python.
 __pycache__/
 *.py[cod]
 *$py.class
@@ -24,19 +24,20 @@ nosetests.xml
 coverage.xml
 *.log
 
-# ─── Environment variables ────────────────────────────────────────────────────
+# Environment Variables.
 .env
 .env.local
 .env.*.local
 !.env.example
 
-# ─── Node / Vite ──────────────────────────────────────────────────────────────
+
+# Node & Vite.
 node_modules/
 frontend/dist/
 frontend/.vite/
 *.local
 
-# ─── IDE & OS ─────────────────────────────────────────────────────────────────
+# IDE & OS.
 .vscode/
 .idea/
 *.swp
@@ -45,6 +46,6 @@ frontend/.vite/
 Thumbs.db
 desktop.ini
 
-# ─── Deployment ───────────────────────────────────────────────────────────────
+# Deployment.
 *.railway.json
 .vercel/

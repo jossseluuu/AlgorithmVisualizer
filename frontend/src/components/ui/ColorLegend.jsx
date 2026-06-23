@@ -23,10 +23,20 @@ const STRUCTURE_LEGEND = [
   { fill: '#FFE4E4', border: '#D45050', label: 'Deleted' },
 ];
 
+const SEARCHING_LEGEND = [
+  { fill: '#E8F4FF', border: '#5BA4E8', label: 'Default' },
+  { fill: '#FFF3CD', border: '#D4A820', label: 'Current / Comparing' },
+  { fill: '#FFE4E4', border: '#D45050', label: 'Mid (Binary Search)' },
+  { fill: '#F0E8FF', border: '#9060D0', label: 'Search Range' },
+  { fill: '#F5F5F0', border: '#C8C8C0', label: 'Excluded' },
+  { fill: '#E4F5EC', border: '#3DAB6A', label: 'Found' },
+];
+
 const LEGENDS = {
   sorting:    SORTING_LEGEND,
   pathfinding: PATH_LEGEND,
   structures:  STRUCTURE_LEGEND,
+  searching:   SEARCHING_LEGEND,
 };
 
 export default function ColorLegend({ type }) {

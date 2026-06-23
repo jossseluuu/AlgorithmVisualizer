@@ -35,13 +35,34 @@ export function usePathfindingVisualizer() {
   }, []);
 
   const toggleCell = useCallback((r, c) => {
+    if (drawMode === 'start') {
+      if (r === end[0] && c === end[1]) return;
+      setStart([r, c]);
+      setGrid(g => {
+        const next = g.map(row => [...row]);
+        next[r][c] = 0; // clear any wall at the new start
+        return next;
+      });
+      return;
+    }
+    if (drawMode === 'end') {
+      if (r === start[0] && c === start[1]) return;
+      setEnd([r, c]);
+      setGrid(g => {
+        const next = g.map(row => [...row]);
+        next[r][c] = 0; // clear any wall at the new end
+        return next;
+      });
+      return;
+    }
+    // wall mode
     if ((r === start[0] && c === start[1]) || (r === end[0] && c === end[1])) return;
     setGrid(g => {
       const next = g.map(row => [...row]);
       next[r][c] = next[r][c] === 0 ? 1 : 0;
       return next;
     });
-  }, [start, end]);
+  }, [drawMode, start, end]);
 
   const run = useCallback(async () => {
     setIsLoading(true);
